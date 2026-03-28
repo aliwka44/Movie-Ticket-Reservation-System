@@ -1,0 +1,94 @@
+Movie Ticket Reservation System
+
+
+
+User can be ACTIVE / INACTIVE
+
+Only ACTIVE users can reserve tickets
+
+
+
+Each movie has:
+title
+genre
+total seats
+available seats
+User can reserve a ticket for a movie
+
+
+
+Reservation statuses: ++
+PENDING
+APPROVED
+REJECTED
+Rules:
+
+
+
+User must be active
+
+Movie must have available seats
+
+One user can have maximum 5 approved reservations
+
+Reservation is created as PENDING
+
+Only ADMIN can approve reservations
+
+When approved:
+available seats must decrease
+   If reservation is not approved within 1 hour, it must be automatically deleted
+
+
+
+users   ++
+id
+name
+role (ADMIN / USER)
+active (boolean)
+created_at
+
+movies  ++
+id
+title
+genre
+total_seats
+available_seats
+created_at
+
+reservations    ++
+id
+user_id
+movie_id
+status
+created_at
+approved_at
+
+1. Create Reservation
+Validate:
+user exists & active
+movie exists & has available seats
+user has less than 5 approved reservations
+Save as PENDING
+
+
+
+
+2. Approve Reservation (ADMIN only)
+Change status to APPROVED
+Decrease available seats
+Use @Transactional
+
+3. Scheduler Job
+Runs every 10 minutes
+
+Deletes reservations:
+User APIs
+Create user
+Activate / deactivate user
+Movie APIs
+Create movie
+Get all movies
+Reservation APIs
+Create reservation
+Approve reservation
